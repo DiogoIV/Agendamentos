@@ -1,10 +1,11 @@
 import { useState } from "react"
 
-import {Pencil, User} from '../../assets/icons/index.js'
+import { Pencil, TriangleAlert } from '../../assets/icons/index.js'
 
-import { tituloMenu2, tituloMenu3, tituloMenuCampo, descMenu, btnMenu } from '../../styles/Estilos.js'
+import { tituloMenu2, tituloMenu3, tituloMenuCampo, descMenu, btnMenu, estiloAviso } from '../../styles/Estilos.js'
 
 import { validarEmail, validarNome } from "../../validations/validations.js"
+
 
 
 function MeusDados() {
@@ -38,20 +39,22 @@ function MeusDados() {
     const estiloContainerInputs = `flex flex-col gap-2`
 
     /*Campo Dados*/
-    
+
     const [valorInput, setValorInput] = useState({
-        inputNome: null,
-        inputEmail: null,
-        inputTel: null
+        inputNome: '',
+        inputEmail: '',
+        inputTel: ''
     })
 
-    console.log(valorInput)
+
 
     const [mensagemErro, setMensagemErro] = useState({
         erroNome: null,
         erroEmail: null,
         erroTel: null
     })
+
+    console.log(mensagemErro)
 
     const [editarDados, setEditarDados] = useState(false)
 
@@ -61,25 +64,34 @@ function MeusDados() {
         telefone: '(11) 95954-93935'
     })
 
-    function handleEditarDados (e) {
+    function handleEditarDados(e) {
+
         e.preventDefault()
 
-        const valCampoNome = validarNome(valorInput)
-        
-        if (valCampoNome !== null) {
+        const valCampoNome = validarNome(valorInput.inputNome)
+        const valCampoEmail = validarEmail(valorInput.inputEmail)
+
+        if (valCampoNome !== null || valCampoEmail != null) {
+
             return setMensagemErro(
-                (el)=> (
+
+                (el) => (
+
                     {
                         ...el,
-                        erroNome: valCampoNome
+                        erroNome: valCampoNome,
+                        erroEmail: valCampoEmail
+
                     }
+
                 )
+
             )
         }
 
     }
-    
-    
+
+
 
     /* Campo Senha */
 
@@ -125,7 +137,7 @@ function MeusDados() {
                     </div>
 
                     <button onClick={() => setEditarDados(true)} className={`${btnMenu} flex `}>
-                        Editar dados <Pencil size={12}/>
+                        Editar dados <Pencil size={12} />
                     </button>
                 </div>
 
@@ -137,24 +149,35 @@ function MeusDados() {
                     rounded
                     p-6
                 "
-                onSubmit={(e)=> handleEditarDados(e)}
-                >
+                        onSubmit={(e) => handleEditarDados(e)}
+                    >
 
                         <div className={estiloContainerInputs}>
 
                             <label htmlFor="nome" className={`${LabelInput}
                             flex gap-1 items-center`} >
-                            Nome
+                                Nome
                             </label>
 
-                            <input type="text" id="nome" autoComplete="name" className={estiloInputs} 
-                            onChange={(e)=>  setValorInput(
-                                (el)=> (
-                                    {...el,
-                                    inputNome: e.target.value
-                                }
-                                )
-                            )}/>
+                            <input type="text" id="nome" autoComplete="name" className={estiloInputs}
+                                onChange={(e) => setValorInput(
+                                    (el) => (
+                                        {
+                                            ...el,
+                                            inputNome: e.target.value
+                                        }
+                                    )
+                                )} />
+
+                            {mensagemErro.erroNome && 
+
+                                <div className={estiloAviso}>
+                                    <TriangleAlert size={19} />
+                                    <span>
+                                        {mensagemErro.erroNome}
+                                    </span>
+                                </div>
+                            }
 
                         </div>
 
@@ -163,15 +186,30 @@ function MeusDados() {
                             <label htmlFor="email" className={LabelInput}>Email</label>
 
                             <input type="email" id="email" autoComplete="email"
-                            className={estiloInputs} 
-                            onChange={(e)=> setValorInput(
-                                (el)=> (
-                                    {                                ...el,
-                                        inputEmail: e.target.value
-                                    }
-                                )
-                                
-                            )}/>
+                                className={estiloInputs}
+                                onChange={(e) => setValorInput(
+                                    (el) => (
+                                        {
+                                            ...el,
+                                            inputEmail: e.target.value
+                                        }
+                                    )
+
+                            )} />
+
+
+                            {mensagemErro.erroEmail  && 
+
+                                <div className={estiloAviso}>
+
+                                    <TriangleAlert size={19} />
+
+                                    <span>
+                                        {mensagemErro.erroEmail}
+                                    </span>
+
+                                </div>
+                            }
 
                         </div>
 
@@ -180,15 +218,16 @@ function MeusDados() {
                             <label htmlFor="telefone" className={LabelInput}>Telefone</label>
 
                             <input type="tel" id="telefone" autoComplete="tel"
-                            className={estiloInputs} 
-                            onChange={(e)=> setValorInput(
-                                (el)=> (
-                                    {                                ...el,
-                                        inputTel: e.target.value
-                                    }
-                                )
-                                
-                            )}
+                                className={estiloInputs}
+                                onChange={(e) => setValorInput(
+                                    (el) => (
+                                        {
+                                            ...el,
+                                            inputTel: e.target.value
+                                        }
+                                    )
+
+                                )}
                             />
 
                         </div>
@@ -198,7 +237,7 @@ function MeusDados() {
                             <button onClick={() => setEditarDados(false)} className={btnMenu}>Cancelar</button>
 
                             <button className={` font-semibold p-2 bg-[var(--color-primary)] text-white rounded-lg w-[130px] hover:bg-violet-600  transition   `
-                        }>Salvar</button>
+                            }>Salvar</button>
 
                         </div>
 
@@ -226,8 +265,8 @@ function MeusDados() {
                         </div>
 
                         <button onClick={() => setEditarSenha(true)} className={`${btnMenu} flex `}>
-                            Alterar senha <Pencil size={12}/>
-                            </button>
+                            Alterar senha <Pencil size={12} />
+                        </button>
 
                     </div>
 
@@ -238,7 +277,7 @@ function MeusDados() {
 
                 (
 
-                    <form  className="flex flex-col gap-4
+                    <form className="flex flex-col gap-4
                   bg-white
                     rounded
                     p-6">
@@ -273,11 +312,11 @@ function MeusDados() {
                             <button onClick={() => setEditarSenha(false)} className={btnMenu}>Cancelar</button>
 
                             <button className={` font-semibold p-2 bg-[var(--color-primary)] text-white rounded-lg w-[130px] hover:bg-violet-600  transition   `
-                        }>Salvar</button>
+                            }>Salvar</button>
 
                         </div>
 
-                        
+
 
                     </form>
                 )

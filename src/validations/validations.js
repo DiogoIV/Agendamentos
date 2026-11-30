@@ -8,6 +8,8 @@ const regexSenhaEspecial = /[^a-zA-Z0-9]/
 
 function validarNome(nome) {
 
+    console.log(nome)
+
     const nomeLimpo = nome.trim()
 
     if (nomeLimpo === "") {
