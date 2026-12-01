@@ -169,7 +169,7 @@ function MeusDados() {
                                     )
                                 )} />
 
-                            {mensagemErro.erroNome && 
+                            {mensagemErro.erroNome &&
 
                                 <div className={estiloAviso}>
                                     <TriangleAlert size={19} />
@@ -195,10 +195,10 @@ function MeusDados() {
                                         }
                                     )
 
-                            )} />
+                                )} />
 
 
-                            {mensagemErro.erroEmail  && 
+                            {mensagemErro.erroEmail &&
 
                                 <div className={estiloAviso}>
 
@@ -234,7 +234,14 @@ function MeusDados() {
 
                         <div className="flex gap-4 justify-end">
 
-                            <button onClick={() => setEditarDados(false)} className={btnMenu}>Cancelar</button>
+                            <button onClick={() => {
+                                setEditarDados(false); setMensagemErro({
+                                    erroNome: null,
+                                    erroEmail: null,
+                                    erroTel: null
+                                })
+                                
+                            }} className={btnMenu} type="button">Cancelar</button>
 
                             <button className={` font-semibold p-2 bg-[var(--color-primary)] text-white rounded-lg w-[130px] hover:bg-violet-600  transition   `
                             }>Salvar</button>
@@ -309,7 +316,7 @@ function MeusDados() {
 
                         <div className="flex gap-4 justify-end">
 
-                            <button onClick={() => setEditarSenha(false)} className={btnMenu}>Cancelar</button>
+                            <button onClick={() => setEditarSenha(false)} className={btnMenu} type="button" >Cancelar</button>
 
                             <button className={` font-semibold p-2 bg-[var(--color-primary)] text-white rounded-lg w-[130px] hover:bg-violet-600  transition   `
                             }>Salvar</button>
