@@ -5,6 +5,7 @@ import { Pencil, TriangleAlert } from '../../assets/icons/index.js'
 import { tituloMenu2, tituloMenu3, tituloMenuCampo, descMenu, btnMenu, estiloAviso } from '../../styles/Estilos.js'
 
 import { validarEmail, validarNome } from "../../validations/validations.js"
+import { replace } from "react-router-dom"
 
 
 
@@ -91,7 +92,12 @@ function MeusDados() {
 
     }
 
+    /*Validar tel*/
+    
 
+    const verificarTel = /[^0-9]/g
+
+    const valorTel = valorInput.inputTel.replace(verificarTel, "")
 
     /* Campo Senha */
 
