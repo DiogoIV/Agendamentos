@@ -95,11 +95,6 @@ function MeusDados() {
     /*Validar tel*/
     
 
-    const verificarTel = /[^0-9]/g
-
-    const valorTel = valorInput.inputTel.replace(verificarTel, "")
-    const ddd = valorTel.slice(0, 2)
-    const numTel = valorTel.slice(2)
     
 
     /* Campo Senha */
