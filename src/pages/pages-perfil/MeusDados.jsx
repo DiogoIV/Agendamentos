@@ -5,7 +5,9 @@ import { Pencil, TriangleAlert } from '../../assets/icons/index.js'
 import { tituloMenu2, tituloMenu3, tituloMenuCampo, descMenu, btnMenu, estiloAviso } from '../../styles/Estilos.js'
 
 import { validarEmail, validarNome } from "../../validations/validations.js"
-import { replace } from "react-router-dom"
+
+import { IMaskInput } from "react-imask"
+
 
 
 
