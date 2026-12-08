@@ -223,13 +223,17 @@ function MeusDados() {
 
                             <label htmlFor="telefone" className={LabelInput}>Telefone</label>
 
-                            <input type="tel" id="telefone" autoComplete="tel"
+                            <IMaskInput type="tel" id="telefone" autoComplete="tel"
                                 className={estiloInputs}
-                                onChange={(e) => setValorInput(
+                                value={valorInput.inputTel}
+                                mask='(00) 00000-0000'
+                                overwrite={true}
+                                lazy={false}
+                                onAccept={(e) => setValorInput(
                                     (el) => (
                                         {
                                             ...el,
-                                            inputTel: e.target.value
+                                            inputTel: e
                                         }
                                     )
 
