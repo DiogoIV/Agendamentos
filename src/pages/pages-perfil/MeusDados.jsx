@@ -227,7 +227,7 @@ function MeusDados() {
                                 className={estiloInputs}
                                 value={valorInput.inputTel}
                                 mask='(00) 00000-0000'
-                                overwrite={true}
+                                skipInvalid
                                 lazy={false}
                                 onAccept={(e) => setValorInput(
                                     (el) => (
