@@ -74,6 +74,31 @@ function validarSenha(senha, confirmarSenha) {
 
 }
 
+function validarTel (telefone) {
+
+    console.log(telefone)
+
+    
+    
+    
+    const tel = telefone.replace(/[^0-9]/g, '')
+    
+    if(tel === "") {
+        return null
+    }
+
+    if(tel.length !== 11) {
+
+        return 'Preencha o telefone completamente!'
+
+    }
+
+    return null
+
+    
+
+} 
+
 
 
 /* validação login*/
@@ -89,4 +114,4 @@ function validarCampoSenha(senha) {
 }
 
 
-export {validarNome, validarEmail, validarSenha, ValidarDigitarSenha, validarCampoSenha}
+export {validarNome, validarEmail, validarSenha, validarTel, ValidarDigitarSenha, validarCampoSenha}

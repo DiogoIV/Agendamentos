@@ -4,7 +4,7 @@ import { Pencil, TriangleAlert } from '../../assets/icons/index.js'
 
 import { tituloMenu2, tituloMenu3, tituloMenuCampo, descMenu, btnMenu, estiloAviso } from '../../styles/Estilos.js'
 
-import { validarEmail, validarNome } from "../../validations/validations.js"
+import { validarEmail, validarNome, validarTel } from "../../validations/validations.js"
 
 import { IMaskInput } from "react-imask"
 
@@ -67,14 +67,17 @@ function MeusDados() {
         telefone: '(11) 95954-93935'
     })
 
+    
+
     function handleEditarDados(e) {
 
         e.preventDefault()
 
         const valCampoNome = validarNome(valorInput.inputNome)
         const valCampoEmail = validarEmail(valorInput.inputEmail)
+        const valCampoTel = validarTel(valorInput.inputTel)
 
-        if (valCampoNome !== null || valCampoEmail != null) {
+        if (valCampoNome !== null || valCampoEmail != null || valCampoTel !== null) {
 
             return setMensagemErro(
 
@@ -83,7 +86,8 @@ function MeusDados() {
                     {
                         ...el,
                         erroNome: valCampoNome,
-                        erroEmail: valCampoEmail
+                        erroEmail: valCampoEmail,
+                        erroTel: valCampoTel
 
                     }
 
@@ -239,6 +243,19 @@ function MeusDados() {
 
                                 )}
                             />
+
+                            {mensagemErro.erroTel &&
+
+                                <div className={estiloAviso}>
+
+                                    <TriangleAlert size={19} />
+
+                                    <span>
+                                        {mensagemErro.erroTel}
+                                    </span>
+
+                                </div>
+                            }
 
                         </div>
 
