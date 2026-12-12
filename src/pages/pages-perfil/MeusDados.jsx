@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import { Pencil, TriangleAlert } from '../../assets/icons/index.js'
 
@@ -43,11 +43,35 @@ function MeusDados() {
 
     /*Campo Dados*/
 
+    const [editarDados, setEditarDados] = useState(false)
+
+    const [usuario, setUsuario] = useState({
+        nome: 'Diogo Rodrigues',
+        email: 'diogorodrigues@gmail.com',
+        telefone: '11945090212'
+    })
+
     const [valorInput, setValorInput] = useState({
         inputNome: '',
         inputEmail: '',
         inputTel: ''
     })
+
+    useEffect(() => {
+
+        if (editarDados === true) {
+            setValorInput(
+                (
+                    {
+                        inputNome: usuario.nome,
+                        inputEmail: usuario.email,
+                        inputTel: usuario.telefone
+                    }
+                )
+            )
+        }
+
+    }, [editarDados])
 
 
 
@@ -57,17 +81,11 @@ function MeusDados() {
         erroTel: null
     })
 
-    console.log(mensagemErro)
 
-    const [editarDados, setEditarDados] = useState(false)
 
-    const [usuario, setUsuario] = useState({
-        nome: 'Diogo Rodrigues',
-        email: 'diogorodrigues@gmail.com',
-        telefone: '(11) 95954-93935'
-    })
 
-    
+
+
 
     function handleEditarDados(e) {
 
@@ -99,9 +117,9 @@ function MeusDados() {
     }
 
     /*Validar tel*/
-    
 
-    
+
+
 
     /* Campo Senha */
 
@@ -169,7 +187,7 @@ function MeusDados() {
                                 Nome
                             </label>
 
-                            <input type="text" id="nome" autoComplete="name" className={estiloInputs}
+                            <input type="text" id="nome" autoComplete="name" className={estiloInputs} value={valorInput.inputNome}
                                 onChange={(e) => setValorInput(
                                     (el) => (
                                         {
@@ -196,6 +214,7 @@ function MeusDados() {
                             <label htmlFor="email" className={LabelInput}>Email</label>
 
                             <input type="email" id="email" autoComplete="email"
+                                value={valorInput.inputEmail}
                                 className={estiloInputs}
                                 onChange={(e) => setValorInput(
                                     (el) => (
@@ -230,9 +249,9 @@ function MeusDados() {
                             <IMaskInput type="tel" id="telefone" autoComplete="tel"
                                 className={estiloInputs}
                                 value={valorInput.inputTel}
-                                mask='(00) 00000-0000'
-                                skipInvalid
+                                mask='(00) 00000-0000'         
                                 lazy={false}
+                                unmask={true}
                                 onAccept={(e) => setValorInput(
                                     (el) => (
                                         {
@@ -266,8 +285,13 @@ function MeusDados() {
                                     erroNome: null,
                                     erroEmail: null,
                                     erroTel: null
+                                });
+                                setValorInput({
+                                    inputNome: null,
+                                    inputEmail: null,
+                                    inputTel: null
                                 })
-                                
+
                             }} className={btnMenu} type="button">Cancelar</button>
 
                             <button className={` font-semibold p-2 bg-[var(--color-primary)] text-white rounded-lg w-[130px] hover:bg-violet-600  transition   `

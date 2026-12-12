@@ -76,7 +76,6 @@ function validarSenha(senha, confirmarSenha) {
 
 function validarTel (telefone) {
 
-    console.log(telefone)
 
     
     
