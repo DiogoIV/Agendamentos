@@ -114,6 +114,20 @@ function MeusDados() {
             )
         }
 
+        setMensagemErro({erroNome: null,
+        erroEmail: null,
+        erroTel: null})
+
+        setUsuario(
+            {
+                nome: valorInput.inputNome,
+                email: valorInput.inputEmail,
+                telefone: valorInput.inputTel
+            }
+        )
+
+        setEditarDados(false)
+
     }
 
     /*Validar tel*/
@@ -249,7 +263,7 @@ function MeusDados() {
                             <IMaskInput type="tel" id="telefone" autoComplete="tel"
                                 className={estiloInputs}
                                 value={valorInput.inputTel}
-                                mask='(00) 00000-0000'         
+                                mask='(00) 00000-0000'
                                 lazy={false}
                                 unmask={true}
                                 onAccept={(e) => setValorInput(
