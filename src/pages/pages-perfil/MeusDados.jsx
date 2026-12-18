@@ -4,7 +4,7 @@ import { Pencil, TriangleAlert } from '../../assets/icons/index.js'
 
 import { tituloMenu2, tituloMenu3, tituloMenuCampo, descMenu, btnMenu, estiloAviso } from '../../styles/Estilos.js'
 
-import { validarEmail, validarNome, validarTel } from "../../validations/validations.js"
+import { validarEmail, validarNome, validarTel,  ValidarDigitarSenha, validarSenha } from "../../validations/validations.js"
 
 import { IMaskInput } from "react-imask"
 
@@ -81,12 +81,6 @@ function MeusDados() {
         erroTel: null
     })
 
-
-
-
-
-
-
     function handleEditarDados(e) {
 
         e.preventDefault()
@@ -130,14 +124,37 @@ function MeusDados() {
 
     }
 
-    /*Validar tel*/
-
-
-
-
-    /* Campo Senha */
-
+    /*Campo Senha*/
+    
     const [editarSenha, setEditarSenha] = useState(false)
+
+    const [valorInputSenha, setValorInputSenha] = useState({
+        valorSenhaAtual: '',
+        valorNovaSenha: '',
+        valorConfirmarSenha: ''
+    })
+
+    const [mensagemErroSenha, setMensagemErroSenha] = useState ({
+        erroSenhaAtual: null,
+        erroNovaSenha: null,
+        erroConfirmarSenha: null
+    })
+
+
+    function validarSenhaAtual(senha) {
+
+        if (senha.trim() === '') {
+            return 'Campo obrigátorio'
+        }
+
+        return null
+    }
+
+    function hundleEditarSenha(e) {
+        e.preventDefault()
+        
+    }
+
 
 
     return (
@@ -317,6 +334,12 @@ function MeusDados() {
                 )
             }
 
+
+            
+
+
+            {/*Campo Senha*/}
+
             <h3 className={`${tituloMenu3} mt-5`}>Alterar senha</h3>
             {!editarSenha ? (
 
@@ -352,7 +375,7 @@ function MeusDados() {
                     <form className="flex flex-col gap-4
                   bg-white
                     rounded
-                    p-6">
+                    p-6" onSubmit={hundleEditarSenha(e)}>
 
 
                         <div className={estiloContainerInputs}>
