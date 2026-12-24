@@ -134,10 +134,11 @@ function MeusDados() {
         valorConfirmarSenha: ''
     })
 
+    console.log(valorInputSenha)
+
     const [mensagemErroSenha, setMensagemErroSenha] = useState ({
-        erroSenhaAtual: null,
-        erroNovaSenha: null,
-        erroConfirmarSenha: null
+        senhaAtual: null,
+        senhas: null
     })
 
 
@@ -150,9 +151,23 @@ function MeusDados() {
         return null
     }
 
-    function hundleEditarSenha(e) {
+    function handleEditarSenha(e) {
         e.preventDefault()
         
+        const verificaoSenhas = {
+            senhaAtual: validarSenhaAtual(valorInputSenha.valorSenhaAtual),
+            senhas: validarSenha(valorInputSenha.valorNovaSenha, valorInputSenha.valorConfirmarSenha)
+        }
+
+        const todasSenhas = Object.values(verificaoSenhas)
+
+        const validacaoSenhas =  todasSenhas.some(el => el != null)
+        
+        if(validacaoSenhas) {
+            return setMensagemErroSenha(verificaoSenhas)
+        }
+
+        setEditarSenha(false)
     }
 
 
@@ -375,14 +390,22 @@ function MeusDados() {
                     <form className="flex flex-col gap-4
                   bg-white
                     rounded
-                    p-6" onSubmit={hundleEditarSenha(e)}>
+                    p-6" onSubmit={(e) => handleEditarSenha(e)}>
 
 
                         <div className={estiloContainerInputs}>
 
                             <label htmlFor="senhaatual" className={LabelInput}>Senha atual</label>
 
-                            <input type="password" id="senhaatual" autoComplete="current-password" className={estiloInputs} />
+                            <input type="password" id="senhaatual" autoComplete="current-password" className={estiloInputs} 
+                            onChange={(e)=> setValorInputSenha(
+                                (val) => (
+                                    {
+                                        ...val,
+                                        valorSenhaAtual: e.target.value
+                                    }
+                                )
+                            )}/>
 
                         </div>
 
@@ -390,7 +413,15 @@ function MeusDados() {
 
                             <label htmlFor="novasenha" className={LabelInput}> Nova senha</label>
 
-                            <input type="password" id="novasenha" autoComplete="new-password" className={estiloInputs} />
+                            <input type="password" id="novasenha" autoComplete="new-password" className={estiloInputs}
+                             onChange={(e) => setValorInputSenha(
+                                (val) => (
+                                    {
+                                        ...val,
+                                        valorNovaSenha: e.target.value
+                                    }
+                                )
+                             )}/>
 
                         </div>
 
@@ -398,7 +429,15 @@ function MeusDados() {
 
                             <label htmlFor="confirmarsenha" className={LabelInput}>Confirmar nova senha</label>
 
-                            <input type="password" id="confirmarsenha" autoComplete="new-password" className={estiloInputs} />
+                            <input type="password" id="confirmarsenha" autoComplete="new-password" className={estiloInputs} 
+                            onChange={(e) => setValorInputSenha(
+                                (val) => (
+                                    {
+                                        ...val,
+                                        valorConfirmarSenha: e.target.value
+                                    }
+                                )
+                            )}/>
 
                         </div>
 
