@@ -4,7 +4,7 @@ import { Pencil, TriangleAlert } from '../../assets/icons/index.js'
 
 import { tituloMenu2, tituloMenu3, tituloMenuCampo, descMenu, btnMenu, estiloAviso } from '../../styles/Estilos.js'
 
-import { validarEmail, validarNome, validarTel,  ValidarDigitarSenha, validarSenha } from "../../validations/validations.js"
+import { validarEmail, validarNome, validarTel, ValidarDigitarSenha, validarSenha } from "../../validations/validations.js"
 
 import { IMaskInput } from "react-imask"
 
@@ -108,9 +108,11 @@ function MeusDados() {
             )
         }
 
-        setMensagemErro({erroNome: null,
-        erroEmail: null,
-        erroTel: null})
+        setMensagemErro({
+            erroNome: null,
+            erroEmail: null,
+            erroTel: null
+        })
 
         setUsuario(
             {
@@ -125,7 +127,7 @@ function MeusDados() {
     }
 
     /*Campo Senha*/
-    
+
     const [editarSenha, setEditarSenha] = useState(false)
 
     const [valorInputSenha, setValorInputSenha] = useState({
@@ -136,9 +138,13 @@ function MeusDados() {
 
     console.log(valorInputSenha)
 
-    const [mensagemErroSenha, setMensagemErroSenha] = useState ({
+    const [mensagemErroSenha, setMensagemErroSenha] = useState({
         senhaAtual: null,
-        senhas: null
+        senhas: {
+            campoSenhas: null,
+            campoConfirmarSenha: null,
+            senhaDiferenca: null
+        }
     })
 
 
@@ -153,7 +159,7 @@ function MeusDados() {
 
     function handleEditarSenha(e) {
         e.preventDefault()
-        
+
         const verificaoSenhas = {
             senhaAtual: validarSenhaAtual(valorInputSenha.valorSenhaAtual),
             senhas: validarSenha(valorInputSenha.valorNovaSenha, valorInputSenha.valorConfirmarSenha)
@@ -161,9 +167,9 @@ function MeusDados() {
 
         const todasSenhas = Object.values(verificaoSenhas)
 
-        const validacaoSenhas =  todasSenhas.some(el => el != null)
-        
-        if(validacaoSenhas) {
+        const validacaoSenhas = todasSenhas.some(el => el != null)
+
+        if (validacaoSenhas) {
             return setMensagemErroSenha(verificaoSenhas)
         }
 
@@ -350,7 +356,7 @@ function MeusDados() {
             }
 
 
-            
+
 
 
             {/*Campo Senha*/}
@@ -397,49 +403,86 @@ function MeusDados() {
 
                             <label htmlFor="senhaatual" className={LabelInput}>Senha atual</label>
 
-                            <input type="password" id="senhaatual" autoComplete="current-password" className={estiloInputs} 
-                            onChange={(e)=> setValorInputSenha(
-                                (val) => (
-                                    {
-                                        ...val,
-                                        valorSenhaAtual: e.target.value
-                                    }
-                                )
-                            )}/>
+                            <input type="password" id="senhaatual" autoComplete="current-password" className={estiloInputs}
+                                onChange={(e) => setValorInputSenha(
+                                    (val) => (
+                                        {
+                                            ...val,
+                                            valorSenhaAtual: e.target.value
+                                        }
+                                    )
+                                )} />
 
                         </div>
+
+                        {mensagemErroSenha.senhaAtual && (
+                            <div className={estiloAviso}>
+                                <TriangleAlert size={19} />
+                                <span>
+                                    {mensagemErroSenha.senhaAtual}
+                                </span>
+                            </div>
+                        )}
 
                         <div className={estiloContainerInputs}>
 
                             <label htmlFor="novasenha" className={LabelInput}> Nova senha</label>
 
                             <input type="password" id="novasenha" autoComplete="new-password" className={estiloInputs}
-                             onChange={(e) => setValorInputSenha(
-                                (val) => (
-                                    {
-                                        ...val,
-                                        valorNovaSenha: e.target.value
-                                    }
-                                )
-                             )}/>
+                                onChange={(e) => setValorInputSenha(
+                                    (val) => (
+                                        {
+                                            ...val,
+                                            valorNovaSenha: e.target.value
+                                        }
+                                    )
+                                )} />
 
                         </div>
+
+                        {mensagemErroSenha.senhas.campoSenhas && (
+                            <div className={estiloAviso}>
+                                <TriangleAlert size={19} />
+                                <span>
+                                    {mensagemErroSenha.senhaAtual}
+                                </span>
+                            </div>
+                        )}
 
                         <div className={estiloContainerInputs}>
 
                             <label htmlFor="confirmarsenha" className={LabelInput}>Confirmar nova senha</label>
 
-                            <input type="password" id="confirmarsenha" autoComplete="new-password" className={estiloInputs} 
-                            onChange={(e) => setValorInputSenha(
-                                (val) => (
-                                    {
-                                        ...val,
-                                        valorConfirmarSenha: e.target.value
-                                    }
-                                )
-                            )}/>
+                            <input type="password" id="confirmarsenha" autoComplete="new-password" className={estiloInputs}
+                                onChange={(e) => setValorInputSenha(
+                                    (val) => (
+                                        {
+                                            ...val,
+                                            valorConfirmarSenha: e.target.value
+                                        }
+                                    )
+                                )} />
 
                         </div>
+
+
+                        {mensagemErroSenha.senhas.campoConfirmarSenha && (
+                            <div className={estiloAviso}>
+                                <TriangleAlert size={19} />
+                                <span>
+                                    {mensagemErroSenha.senhas.campoConfirmarSenha}
+                                </span>
+                            </div>
+                        )}
+
+                        {mensagemErroSenha.senhas.senhaDiferenca && (
+                            <div className={estiloAviso}>
+                                <TriangleAlert size={19} />
+                                <span>
+                                    {mensagemErroSenha.senhas.senhaDiferenca}
+                                </span>
+                            </div>
+                        )}
 
                         <div className="flex gap-4 justify-end">
 

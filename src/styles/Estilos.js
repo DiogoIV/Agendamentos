@@ -17,7 +17,7 @@ const estiloAviso = `
             flex 
             gap-2
             items-center
-            pt-2                
+            pb-4               
             text-sm
             pl-2
             text-red-400

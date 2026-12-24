@@ -65,7 +65,7 @@ function validarSenha(senha, confirmarSenha) {
     const campoSenha = {
         campoSenhas: senhaLimpa === '' ? 'Campo obrigatório': null,
         campoConfirmarSenha: confirmarLimpa === '' ? 'Campo obrigatório': null,
-        senhaDiferenca: senhaLimpa !== '' && confirmarLimpa !== '' && senhaLimpa !== confirmarLimpa ? 'senhas não batem': null 
+        senhaDiferenca: senhaLimpa !== '' && confirmarLimpa !== '' && senhaLimpa !== confirmarLimpa ? 'As senhas não coincidem.': null 
     }
 
     return campoSenha
